@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../models/channel.dart';
+import '../../core/models/channel.dart';
 
 class ChannelCard extends StatelessWidget {
   final Channel channel;

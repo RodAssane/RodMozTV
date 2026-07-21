@@ -2,14 +2,14 @@ import 'package:chewie/chewie.dart';
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 
+import '../../core/models/channel.dart';
+
 class PlayerPage extends StatefulWidget {
-  final String title;
-  final String streamUrl;
+  final Channel channel;
 
   const PlayerPage({
     super.key,
-    required this.title,
-    required this.streamUrl,
+    required this.channel,
   });
 
   @override
@@ -17,15 +17,16 @@ class PlayerPage extends StatefulWidget {
 }
 
 class _PlayerPageState extends State<PlayerPage> {
-  late VideoPlayerController _videoController;
+  late final VideoPlayerController _videoController;
   ChewieController? _chewieController;
 
   @override
   void initState() {
     super.initState();
 
-    _videoController =
-        VideoPlayerController.networkUrl(Uri.parse(widget.streamUrl));
+    _videoController = VideoPlayerController.networkUrl(
+      Uri.parse(widget.channel.url),
+    );
 
     _initializePlayer();
   }
@@ -39,9 +40,12 @@ class _PlayerPageState extends State<PlayerPage> {
       looping: false,
       allowFullScreen: true,
       allowMuting: true,
+      showControls: true,
     );
 
-    setState(() {});
+    if (mounted) {
+      setState(() {});
+    }
   }
 
   @override
@@ -55,7 +59,7 @@ class _PlayerPageState extends State<PlayerPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.title),
+        title: Text(widget.channel.name),
       ),
       body: Center(
         child: _chewieController == null
