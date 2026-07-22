@@ -1,33 +1,14 @@
 import '../models/channel.dart';
+import '../parser/m3u_parser.dart';
+import 'm3u_service.dart';
 
 class ChannelsRepository {
-  static final List<Channel> channels = [
-    const Channel(
-      name: "TVM",
-      logo: "",
-      url: "https://stream.tvm.co.mz/hls/tvm/playlist.m3u8",
-      category: "Televisão",
-    ),
+  static Future<List<Channel>> getChannels() async {
+    final content = await M3UService.downloadTV();
 
-    const Channel(
-      name: "TVM Internacional",
-      logo: "",
-      url: "https://stream.tvm.co.mz/hls/tvmi/playlist.m3u8",
-      category: "Televisão",
-    ),
-
-    const Channel(
-      name: "STV",
-      logo: "",
-      url: "",
-      category: "Televisão",
-    ),
-
-    const Channel(
-      name: "TIM",
-      logo: "",
-      url: "",
-      category: "Televisão",
-    ),
-  ];
+    return M3UParser.parse(
+      content,
+      category: "TV",
+    );
+  }
 }
